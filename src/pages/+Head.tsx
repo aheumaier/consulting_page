@@ -40,23 +40,6 @@ export function Head() {
       <meta property="og:locale" content="de_DE" />
       <meta property="og:site_name" content="Heumaier Consulting" />
 
-      {/* Twitter Card */}
-      <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:site" content="@your_twitter_handle" />
-      <meta name="twitter:creator" content="@your_twitter_handle" />
-      <meta
-        name="twitter:title"
-        content="Andreas Heumaier - Interim CTO Hamburg"
-      />
-      <meta
-        name="twitter:description"
-        content="Interim CTO | Built Tech Cultures That Deliver, Adapt & Scale | PE Turnaround | Ex-Microsoft"
-      />
-      <meta
-        name="twitter:image"
-        content="https://heumaier-consulting.de/og-image.png"
-      />
-
       {/* International SEO */}
       <link
         rel="alternate"
