@@ -33,6 +33,7 @@ export function Head() {
       <meta name="theme-color" content="#faf9f5" />
       <meta name="description" content={description} />
       <meta name="author" content="Andreas Heumaier" />
+      <meta name="google-site-verification" content="eBXzRZn9GBsFzQRo5_yqxWT-KNWLrPYhUtURpegexWM" />
       <meta property="og:description" content={description} />
       <meta property="og:url" content={url} />
       <meta property="og:image" content={url + 'profil.png'} />

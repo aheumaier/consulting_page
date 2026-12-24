@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react';
+import { track } from '../../utils/analytics';
 import { ArrowRight } from 'lucide-react';
 import { Email, LegalPage } from '../../components/Legal';
 
@@ -28,6 +29,7 @@ export function Page() {
         signal: AbortSignal.timeout(15000),
       });
       setStatus(result.ok ? 'sent' : 'error');
+      if (result.ok) track('contact_form_success');
     } catch {
       setStatus('error');
     }

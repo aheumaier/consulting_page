@@ -10,6 +10,7 @@ export function LegalLinks() {
     <nav aria-label="Rechtliches" className="flex flex-wrap gap-x-6">
       <a className={link} href="/impressum/">Impressum</a>
       <a className={link} href="/datenschutz/">Datenschutz</a>
+      <button id="statistics-settings" type="button" className={link} onClick={() => document.dispatchEvent(new Event('open-statistics'))}>Statistik</button>
     </nav>
   );
 }

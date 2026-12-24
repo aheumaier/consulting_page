@@ -7,26 +7,31 @@ const linkedin = 'https://www.linkedin.com/in/andreasheumaier/';
 const positions = [
   {
     company: 'Seven Education',
+    event: 'seven_education_view',
     role: 'Group CTO',
     detail: 'Nach meinem Einstieg als Interim CTO übernahm ich langfristig die technologische Führung der europäischen Softwaregruppe. Als Group CTO gestalte ich die Technologie- und Akquisitionsstrategie.',
   },
   {
     company: 'Valsoft-Portfolio',
+    event: 'valsoft_view',
     role: 'Interim CTO · Security Software',
     detail: 'Nach mehreren Übernahmen verantwortete ich die Integration und den operativen Turnaround. Ich richtete die Engineering-Teams an Produktlinien und Kundengruppen aus.',
   },
   {
     company: 'myneva',
+    event: 'myneva_view',
     role: 'VP Engineering',
     detail: 'Meine Teams entwickelten Software für die soziale Pflege. Ich koordinierte Markteinführungen mit Produktmanagement und Vertrieb und baute einen Engineering-Standort in Portugal auf.',
   },
   {
     company: 'Microsoft',
+    event: 'microsoft_view',
     role: 'Senior Software Engineering Lead',
     detail: 'Ich führte Engineering-Teams über mehrere Zeitzonen hinweg. Gemeinsam mit Unternehmenskunden entwickelten wir Cloud-Anwendungen.',
   },
   {
     company: 'Nordcloud',
+    event: 'nordcloud_view',
     role: 'Field CTO, DACH',
     detail: 'Ich habe das Geschäft in der DACH-Region mit aufgebaut und unser internationales Engineering-Team erweitert.',
   },
@@ -35,18 +40,22 @@ const positions = [
 const growth = [
   {
     title: 'Product Strategy',
+    event: 'product_strategy_view',
     body: 'Ein Großauftrag kann einen Markt öffnen oder ein Team jahrelang an Sonderwünsche binden. Vor einer Investition will ich wissen, wer das Produkt als Nächstes kaufen würde.',
   },
   {
     title: 'AI Products & Innovation',
+    event: 'ai_products_view',
     body: 'Mit Seven Assistant können Lehrkräfte Arbeitsblätter für unterschiedliche Lernniveaus erstellen. Bei Seven Education nutzen wir dafür bestehende Open-Source-Modelle. Das Fine-Tuning läuft auf unserer eigenen Infrastruktur.',
   },
   {
     title: 'Buy-and-Build',
+    event: 'buy_and_build_view',
     body: 'Was gewinnen Kunden, wenn sie zwei Produkte gemeinsam nutzen? Im Valsoft-Portfolio habe ich geprüft, welche Sicherheitsprodukte sich ergänzen und für wen ein gemeinsames Angebot sinnvoll wäre.',
   },
   {
     title: 'Engineering Leadership',
+    event: 'engineering_leadership_view',
     body: 'Wenn jeder neue Kunde mehr Handarbeit erfordert, wächst der Aufwand mit dem Umsatz. Dann entscheide ich, was wir automatisieren und wo persönliche Betreuung ihren Preis wert ist.',
   },
 ];
@@ -99,10 +108,10 @@ export function Page() {
         </section>
         <section id="entscheidung" className="bg-[#edf1f8]">
           <div className={frame + ' py-10 md:py-16'}>
-            <h2 className={heading} lang="en">Growth &amp; Value Creation</h2>
+            <h2 data-view="growth_view" className={heading} lang="en">Growth &amp; Value Creation</h2>
             <div className="mt-6 md:mt-9 divide-y divide-[#c4cfe0] border-y border-[#c4cfe0]">
-              {growth.map(({ title, body }) => (
-                <article key={title} className="grid gap-2 py-6 md:py-8 md:gap-6 md:grid-cols-[26%_1fr]">
+              {growth.map(({ title, body, event }) => (
+                <article key={title} data-view={event} className="grid gap-2 py-6 md:py-8 md:gap-6 md:grid-cols-[26%_1fr]">
                   <h3 lang="en" className="text-xl xl:text-2xl font-semibold tracking-tight text-balance">{title}</h3>
                   <p className={prose}>{body}</p>
                 </article>
@@ -111,10 +120,10 @@ export function Page() {
           </div>
         </section>
         <section id="erfahrung" className={frame + ' py-10 md:py-16'}>
-          <h2 className={heading} lang="en">Selected Experience</h2>
+          <h2 data-view="experience_view" className={heading} lang="en">Selected Experience</h2>
           <dl className="mt-6 md:mt-9 divide-y divide-slate-300 border-y border-slate-300">
-            {positions.map(({ company, role, detail }) => (
-              <div key={company} className="grid gap-1 py-6 md:gap-6 md:grid-cols-[26%_1fr]">
+            {positions.map(({ company, role, detail, event }) => (
+              <div key={company} data-view={event} className="grid gap-1 py-6 md:gap-6 md:grid-cols-[26%_1fr]">
                 <dt className="text-xl xl:text-2xl font-semibold tracking-tight">{company}</dt>
                 <dd>
                   <p lang="en" className="font-semibold text-base sm:text-lg text-[#354054]">{role}</p>
