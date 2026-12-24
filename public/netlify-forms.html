@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <title>Kontakt – Andreas Heumaier</title>
+</head>
+<body>
+  <a href="/kontakt/">Zum Kontaktformular</a>
+  <!-- Netlify detects the same fields as in the React form without rewriting its markup. -->
+  <form hidden name="kontakt" method="post" data-netlify="true" netlify-honeypot="bot-field">
+    <input name="bot-field">
+    <input type="email" name="email" required>
+    <textarea name="message" required></textarea>
+  </form>
+</body>
+</html>

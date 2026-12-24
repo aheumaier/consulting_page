@@ -1,240 +1,151 @@
-import { ArrowRight, Building2, GitBranch, AlertCircle, Users } from 'lucide-react';
-import React, { useEffect } from 'react';
-import CookieConsent from '../components/CookieConsent';
-import { trackCalendlyClick, trackServiceView, trackContactClick, trackScrollDepth, trackPageView } from '../utils/analytics';
+import { ArrowDown, ArrowUpRight } from 'lucide-react';
+import { LegalLinks } from '../components/Legal';
+import { Waves } from '../components/Waves';
 
-const services = [
+const email = 'info@heumaier-interim.de';
+const linkedin = 'https://www.linkedin.com/in/andreasheumaier/';
+const positions = [
   {
-    title: "Interim CTO Services",
-    description: "Erfahrene Führung für kritische Transformationsphasen. Fix what's broken, scale what works.",
-    icon: GitBranch,
-    features: [
-      "Rapid Assessment in 2-4 Wochen",
-      "Turnaround-Execution für kritischer Initiativen",
-      "Aufbau hochperformanter Engineering-Kulturen",
-      "PE-Value-Creation & Exit-Vorbereitung"
-    ]
+    company: 'Seven Education',
+    role: 'Group CTO',
+    detail: 'Nach meinem Einstieg als Interim CTO übernahm ich langfristig die technologische Führung der europäischen Softwaregruppe. Als Group CTO gestalte ich die Technologie- und Akquisitionsstrategie.',
   },
   {
-    title: "Technical Due Diligence",
-    description: "Fundierte Technologiebewertung für PE/M&A-Transaktionen mit Fokus auf Risiken und Wertschöpfung.",
-    icon: Building2,
-    features: [
-      "Technologie- und Architektur-Assessment",
-      "Tech-Debt-Analyse und Sanierungsplan",
-      "Team- und Kulturbewertung",
-      "Integration Roadmap & Synergien"
-    ]
+    company: 'Valsoft-Portfolio',
+    role: 'Interim CTO · Security Software',
+    detail: 'Nach mehreren Übernahmen verantwortete ich die Integration und den operativen Turnaround. Ich richtete die Engineering-Teams an Produktlinien und Kundengruppen aus.',
   },
   {
-    title: "Post-Merger Integration",
-    description: "Schnelle Technologie-Integration nach M&A.",
-    icon: Users,
-    features: [
-      "Systemkonsolidierung und Migration",
-      "Team-Integration und Kulturangleichung",
-      "Platform Harmonisierung",
-      "Operational Excellence & Synergien"
-    ]
+    company: 'myneva',
+    role: 'VP Engineering',
+    detail: 'Meine Teams entwickelten Software für die soziale Pflege. Ich koordinierte Markteinführungen mit Produktmanagement und Vertrieb und baute einen Engineering-Standort in Portugal auf.',
   },
   {
-    title: "Turnaround Management",
-    description: "Stabilisierung kritischer Situationen und nachhaltige Transformation.",
-    icon: AlertCircle,
-    features: [
-      "Stabilisierung kritischer Projekte",
-      "Restrukturierung von Engineering-Organisationen",
-      "Legacy-Modernisierung unter Betrieb",
-      "€20M+ nachgewiesene Einsparungen"
-    ]
-  }
+    company: 'Microsoft',
+    role: 'Senior Software Engineering Lead',
+    detail: 'Ich führte Engineering-Teams über mehrere Zeitzonen hinweg. Gemeinsam mit Unternehmenskunden entwickelten wir Cloud-Anwendungen.',
+  },
+  {
+    company: 'Nordcloud',
+    role: 'Field CTO, DACH',
+    detail: 'Ich habe das Geschäft in der DACH-Region mit aufgebaut und unser internationales Engineering-Team erweitert.',
+  },
 ];
 
+const growth = [
+  {
+    title: 'Product Strategy',
+    body: 'Ein Großauftrag kann einen Markt öffnen oder ein Team jahrelang an Sonderwünsche binden. Vor einer Investition will ich wissen, wer das Produkt als Nächstes kaufen würde.',
+  },
+  {
+    title: 'AI Products & Innovation',
+    body: 'Mit Seven Assistant können Lehrkräfte Arbeitsblätter für unterschiedliche Lernniveaus erstellen. Bei Seven Education nutzen wir dafür bestehende Open-Source-Modelle. Das Fine-Tuning läuft auf unserer eigenen Infrastruktur.',
+  },
+  {
+    title: 'Buy-and-Build',
+    body: 'Was gewinnen Kunden, wenn sie zwei Produkte gemeinsam nutzen? Im Valsoft-Portfolio habe ich geprüft, welche Sicherheitsprodukte sich ergänzen und für wen ein gemeinsames Angebot sinnvoll wäre.',
+  },
+  {
+    title: 'Engineering Leadership',
+    body: 'Wenn jeder neue Kunde mehr Handarbeit erfordert, wächst der Aufwand mit dem Umsatz. Dann entscheide ich, was wir automatisieren und wo persönliche Betreuung ihren Preis wert ist.',
+  },
+];
+
+const frame = 'mx-auto w-[88%] max-w-[1250px]';
+const section = frame + ' grid gap-6 py-10 md:py-16 md:grid-cols-[26%_1fr]';
+const textLink = 'inline-flex min-h-11 items-center gap-1 font-medium hover:underline underline-offset-4';
+const heading = 'font-serif text-[clamp(2.2rem,4.2vw,4rem)] leading-[1.06] tracking-[-.04em] text-balance [hyphens:auto]';
+const prose = 'max-w-[61ch] text-[17px] sm:text-lg leading-relaxed sm:leading-relaxed text-[#354054]';
+const contactLink = 'inline-flex min-h-11 items-center gap-2 underline underline-offset-8 hover:text-[#b8caff]';
+
 export function Page() {
-  // Track page view on component mount
-  useEffect(() => {
-    trackPageView();
-    
-    // Track scroll depth
-    let scrolled25 = false;
-    let scrolled50 = false;
-    let scrolled75 = false;
-    let scrolled100 = false;
-    
-    const handleScroll = () => {
-      const scrollPercentage = (window.scrollY + window.innerHeight) / document.documentElement.scrollHeight * 100;
-      
-      if (!scrolled25 && scrollPercentage >= 25) {
-        trackScrollDepth(25);
-        scrolled25 = true;
-      }
-      if (!scrolled50 && scrollPercentage >= 50) {
-        trackScrollDepth(50);
-        scrolled50 = true;
-      }
-      if (!scrolled75 && scrollPercentage >= 75) {
-        trackScrollDepth(75);
-        scrolled75 = true;
-      }
-      if (!scrolled100 && scrollPercentage >= 95) {
-        trackScrollDepth(100);
-        scrolled100 = true;
-      }
-    };
-    
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  const handleScheduleClick = () => {
-    trackCalendlyClick(); // Track the conversion event
-    window.open('https://calendly.com/heumaierventures-info/15-minute-intro', '_blank');
-  };
-
   return (
-    <div className="min-h-screen bg-gradient-to-b from-gray-50 to-gray-100">
-      <header className="bg-white shadow-sm">
-        <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-          <div className="flex justify-between items-center">
-            <h1 className="text-2xl font-bold text-gray-900">Heumaier Consulting</h1>
-            <button 
-              onClick={handleScheduleClick}
-              className="bg-emerald-600 text-white px-4 py-2 rounded-md hover:bg-emerald-700 transition"
-            >
-              Transformation besprechen
-            </button>
-          </div>
+    <div id="profil" className="bg-[#faf9f5] text-[#111d36]">
+      <a lang="en" href="#inhalt" className="sr-only focus:not-sr-only focus:absolute focus:bg-white">Skip to content</a>
+      <header className={frame + ' flex items-center justify-between border-b border-[#ced1d6] py-3 md:py-5'}>
+        <a lang="en" href="#profil" className="inline-flex min-h-11 min-w-11 items-center" aria-label="Andreas Heumaier – Home">
+          <img src="/wave.svg" alt="" className="w-10 sm:w-[56px]" />
+        </a>
+        <nav lang="en" aria-label="Main navigation" className="flex items-center gap-2 text-[13px] min-[370px]:gap-5 min-[370px]:text-sm font-medium sm:gap-10 sm:text-base">
+          <a className={textLink} href="#entscheidung">Growth</a>
+          <a className={textLink} href="#erfahrung">Experience</a>
+          <a className="inline-flex min-h-11 items-center gap-1 border border-current rounded-full px-3 py-2 sm:px-5 hover:bg-[#111d36] hover:text-white" href="#kontakt">Contact <ArrowDown size={16} aria-hidden /></a>
         </nav>
       </header>
-
-      <main>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
-          <div className="text-center">
-
-            <h2 className="text-4xl font-extrabold text-gray-900 sm:text-5xl md:text-6xl">
-              Interim Management
-            </h2>
-            <p className="mt-3 max-w-md mx-auto text-base text-gray-500 sm:text-lg md:mt-5 md:text-xl md:max-w-3xl">
-            Technology Leadership für kritische Transformationsphasen. <br/>
-            <span className="text-emerald-600 font-medium">Fix what's broken, scale what works.</span> <br/>
-            Spezialisiert auf PE-backed SaaS, Healthcare Tech und regulierte Industrien.
-            </p>
-            
+      <main id="inhalt">
+        <section className="relative overflow-hidden">
+          <Waves />
+          <div className={frame + ' relative py-8 md:py-[clamp(2.5rem,3.8vw,4.5rem)]'}>
+            <div className="md:w-[57%]">
+              <h1 className="font-serif text-[clamp(3.5rem,16vw,6.5rem)] md:text-[clamp(5rem,7.6vw,7rem)] tracking-[-.06em] leading-[.9]">Andreas <br/>Heumaier</h1>
+              <p lang="en" className="mt-5 text-[clamp(0.9rem,4.65vw,1.25rem)] md:text-[clamp(1rem,1.37vw,1.25rem)] leading-snug tracking-tight text-[#193fae]">
+                <strong className="font-semibold">Technology Executive</strong> <span className="font-light">|</span> Software Strategy, <span className="inline-block">Transformation &amp; Value Creation</span>
+              </p>
+              <p className="mt-3 text-base lg:text-lg text-[#25324a]">
+                <strong className="font-semibold">Group CTO bei Seven Education</strong> und Gründer von Heumaier Ventures
+              </p>
+              <p className="mt-5 max-w-[50ch] text-[17px] lg:text-xl leading-relaxed lg:leading-relaxed text-[#25324a]">
+                Ich gestalte das Wachstum von Softwareunternehmen. Dabei entscheide ich, wo wir in eigene Produkte investieren, wann wir zukaufen und wie wir KI für unsere Kunden einsetzen.
+              </p>
+              <div lang="en" className="mt-6 flex flex-wrap items-center gap-x-2 min-[370px]:gap-x-5 gap-y-2 text-[13px] min-[370px]:text-sm sm:gap-x-7 sm:text-base">
+                <a href={'mailto:' + email} className="inline-flex min-h-11 items-center gap-1 sm:gap-3 rounded-full bg-[#193fae] px-3 sm:px-5 py-3 font-medium text-white hover:bg-[#112e86] focus-visible:outline-[#111d36]">
+                  Email Me <ArrowUpRight className="hidden min-[360px]:block" size={16} aria-hidden />
+                </a>
+                <a href="#erfahrung" className={textLink}>Experience <ArrowDown className="hidden min-[360px]:block" size={16} aria-hidden /></a>
+                <a href={linkedin} className={textLink}>LinkedIn <ArrowUpRight size={16} aria-hidden /></a>
+              </div>
+            </div>
           </div>
-        </div>
-
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-          <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:gap-12">
-            {services.map((service, index) => (
-              <div 
-                key={index} 
-                className="bg-white rounded-lg shadow-lg p-8 hover:shadow-xl transition"
-                onMouseEnter={() => trackServiceView(service.title)}
-              >
-                <div className="flex items-center mb-4">
-                  <service.icon className="h-8 w-8 text-emerald-600" />
-                  <h3 className="ml-3 text-xl font-semibold text-gray-900">{service.title}</h3>
-                </div>
-                <p className="text-gray-600 mb-4">{service.description}</p>
-                <ul className="space-y-2">
-                  {service.features.map((feature, featureIndex) => (
-                    <li key={featureIndex} className="flex items-start">
-                      <ArrowRight className="h-5 w-5 text-emerald-600 mr-2 mt-1 flex-shrink-0" />
-                      <span className="text-gray-700">{feature}</span>
-                    </li>
-                  ))}
-                </ul>
+        </section>
+        <section id="entscheidung" className="bg-[#edf1f8]">
+          <div className={frame + ' py-10 md:py-16'}>
+            <h2 className={heading} lang="en">Growth &amp; Value Creation</h2>
+            <div className="mt-6 md:mt-9 divide-y divide-[#c4cfe0] border-y border-[#c4cfe0]">
+              {growth.map(({ title, body }) => (
+                <article key={title} className="grid gap-2 py-6 md:py-8 md:gap-6 md:grid-cols-[26%_1fr]">
+                  <h3 lang="en" className="text-xl xl:text-2xl font-semibold tracking-tight text-balance">{title}</h3>
+                  <p className={prose}>{body}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+        <section id="erfahrung" className={frame + ' py-10 md:py-16'}>
+          <h2 className={heading} lang="en">Selected Experience</h2>
+          <dl className="mt-6 md:mt-9 divide-y divide-slate-300 border-y border-slate-300">
+            {positions.map(({ company, role, detail }) => (
+              <div key={company} className="grid gap-1 py-6 md:gap-6 md:grid-cols-[26%_1fr]">
+                <dt className="text-xl xl:text-2xl font-semibold tracking-tight">{company}</dt>
+                <dd>
+                  <p lang="en" className="font-semibold text-base sm:text-lg text-[#354054]">{role}</p>
+                  <p className={prose + ' mt-2'}>{detail}</p>
+                </dd>
               </div>
             ))}
-          </div>
-        </div>
-
-        <div className="bg-emerald-600 mt-24">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 text-center">
-            <h2 className="text-3xl font-bold text-white">Zeit für Ihre Transformation?</h2>
-            <p className="mt-4 text-xl text-emerald-100">
-              Ob Due Diligence, Post-Merger Integration oder Turnaround – 
-              lassen Sie uns über Ihre Herausforderung sprechen.
-            </p>
-            <button 
-              onClick={handleScheduleClick}
-              className="mt-8 bg-white text-emerald-600 px-8 py-3 rounded-md font-semibold hover:bg-emerald-50 transition"
-            >
-              Erstgespräch vereinbaren
-            </button>
-          </div>
-        </div>
-
-{/* Credentials Section */}
-<div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-  <div className="text-center">
-    <h3 className="text-xl font-medium text-gray-900 mb-12">Erfahrung die zählt</h3>
-    <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
-      <div>
-        <h4 className="text-emerald-600 font-medium mb-3">PE Experience</h4>
-        <div className="text-sm text-gray-600 space-y-1">
-          <p>VP Engineering @ Myneva</p>
-          <p>Technical Due Dilligence & Post-Merger Integrationen</p>
-          <p>Field CTO @ Nordcloud</p>
-        </div>
-      </div>
-      <div>
-        <h4 className="text-emerald-600 font-medium mb-3">Enterprise Scale</h4>
-        <div className="text-sm text-gray-600 space-y-1">
-          <p>Engineering Lead @ Microsoft</p>
-          <p>100+ Engineers</p>
-        </div>
-      </div>
-      <div>
-        <h4 className="text-emerald-600 font-medium mb-3">Compliance Expertise</h4>
-        <div className="text-sm text-gray-600 space-y-1">
-          <p>GDPR, NIS2, ISO27001</p>
-          <p>Healthcare (FHIR/HL7)</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-
+          </dl>
+        </section>
       </main>
-
-      <footer className="bg-gray-900 text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div>
-              <h3 className="text-2xl font-bold">Heumaier Ventures</h3>
-              <p className="mt-4 text-gray-400">
-                Interim CTO & Turnaround Executive für Technology Companies
-              </p>
-            </div>
-            <div className="md:text-right">
-              <h4 className="font-semibold text-gray-300">Kontakt</h4>
-              <a 
-                href="mailto:info@heumaier-consulting.de" 
-                className="mt-2 text-gray-400 hover:text-gray-300 block"
-                onClick={() => trackContactClick('email')}
-              >
-                info@heumaier-consulting.de
-              </a>
-              <a 
-                href="tel:+491773208516" 
-                className="text-gray-400 hover:text-gray-300 block"
-                onClick={() => trackContactClick('phone')}
-              >
-                +49 (177) 320 8516
-              </a>
-              <p className="text-gray-400 mt-2">Hamburg, Deutschland</p>
+      <footer id="kontakt" className="bg-[#111d36] text-white">
+        <div className={section}>
+          <p lang="en" className="self-start text-xs font-semibold tracking-[.15em] uppercase text-[#b8caff] md:mt-3">Contact</p>
+          <div>
+            <h2 lang="en" className={heading}>In Conversation</h2>
+            <p className="my-7 max-w-[55ch] text-lg leading-relaxed">Sie überlegen, ob Sie ein Produkt selbst entwickeln oder ein Unternehmen zukaufen? Eine kurze Nachricht zum Anlass genügt. Vertrauliche Details können wir im Gespräch klären.</p>
+            <div className="flex items-center flex-wrap gap-x-7 gap-y-2 sm:text-xl">
+              <a className={contactLink} href={'mailto:' + email}>{email}<ArrowUpRight size={18} aria-hidden /></a>
+              <a className={contactLink} href="/kontakt/">Kontaktformular <ArrowUpRight size={18} aria-hidden /></a>
+              <a className={contactLink} href={linkedin}>LinkedIn <ArrowUpRight size={18} aria-hidden /></a>
             </div>
           </div>
-          <div className="mt-8 pt-8 border-t border-gray-800 text-center text-gray-400">
-            <p>&copy; {new Date().getFullYear()} Heumaier Ventures UG. Alle Rechte vorbehalten.</p>
+        </div>
+        <div className={frame + ' flex flex-wrap items-center justify-between gap-3 border-t border-slate-600 py-8 text-sm text-slate-200'}>
+          <p lang="en">Andreas Heumaier · Founder of Heumaier Ventures UG · Hamburg</p>
+          <div className="flex flex-wrap items-center gap-x-6">
+            <LegalLinks />
+            <a lang="en" className={textLink} href="#profil">Back to Top ↑</a>
           </div>
         </div>
       </footer>
-      
-      {/* Cookie Consent Banner */}
-      <CookieConsent />
     </div>
   );
 }
