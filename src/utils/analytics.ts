@@ -46,9 +46,9 @@ function eraseCookies() {
 function pageInfo() {
   const url = new URL(location.pathname, location.origin);
   const allowed: Record<string, string[]> = {
-    utm_source: ['linkedin', 'newsletter', 'event', 'email', 'partner'],
+    utm_source: ['google', 'linkedin', 'newsletter', 'event', 'email', 'partner'],
     utm_medium: ['social', 'organic', 'email', 'referral', 'qr'],
-    utm_campaign: ['profil', 'growth', 'product_strategy', 'ai_products', 'buy_and_build', 'engineering'],
+    utm_campaign: ['business_profile', 'profil', 'growth', 'product_strategy', 'ai_products', 'buy_and_build', 'engineering'],
   };
   const query = new URLSearchParams(location.search);
   for (const [name, values] of Object.entries(allowed)) {
