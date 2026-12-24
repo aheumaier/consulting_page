@@ -1,6 +1,6 @@
 import { usePageContext } from 'vike-react/usePageContext';
 
-const url = 'https://heumaier-interim.de/';
+const url = 'https://heumaierventures.com/';
 const description = 'Andreas Heumaier, Group CTO bei Seven Education. Wie ich mit Produktstrategie, Zukäufen und eigenen KI-Produkten Wachstum gestalte.';
 
 export function Head() {
@@ -33,6 +33,7 @@ export function Head() {
       <meta name="theme-color" content="#faf9f5" />
       <meta name="description" content={description} />
       <meta name="author" content="Andreas Heumaier" />
+      <meta name="google-site-verification" content="Y5nFWeyZvUlP58_JSFiLYEg6i7DrV4Eqd2HrzvDGNWY" />
       <meta name="google-site-verification" content="eBXzRZn9GBsFzQRo5_yqxWT-KNWLrPYhUtURpegexWM" />
       <meta property="og:description" content={description} />
       <meta property="og:url" content={url} />

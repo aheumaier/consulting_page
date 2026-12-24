@@ -1,7 +1,7 @@
 const measurementId = 'G-H0F0RN52HL';
 const key = 'hv-statistics-v1';
 const lifetime = 180 * 24 * 60 * 60;
-const liveHosts = ['heumaier-interim.de', 'heumaier-consulting.de', 'heumaierventures.com'];
+const liveHost = 'heumaierventures.com';
 const sections = ['growth_view', 'product_strategy_view', 'ai_products_view', 'buy_and_build_view',
   'engineering_leadership_view', 'experience_view', 'seven_education_view', 'valsoft_view',
   'myneva_view', 'microsoft_view', 'nordcloud_view'] as const;
@@ -97,7 +97,7 @@ function watchSections() {
 }
 
 export function startMeasurement() {
-  if (!liveHosts.includes(location.hostname) || !['/', '/kontakt/', '/kontakt'].includes(location.pathname)) return;
+  if (location.hostname !== liveHost || !['/', '/kontakt/', '/kontakt'].includes(location.pathname)) return;
   // Give the tag a separate document with no form fields or links to auto-capture.
   const frame = document.createElement('iframe');
   frame.hidden = true;

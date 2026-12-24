@@ -1,1 +1,6 @@
-https://heumaier-consulting.de/15-minute-intro https://heumaier-interim.de/kontakt/ 302
+/15-minute-intro https://heumaierventures.com/kontakt/ 301!
+https://heumaier-interim.de/* https://heumaierventures.com/:splat 301!
+https://www.heumaier-interim.de/* https://heumaierventures.com/:splat 301!
+https://heumaier-consulting.de/* https://heumaierventures.com/:splat 301!
+https://www.heumaier-consulting.de/* https://heumaierventures.com/:splat 301!
+https://www.heumaierventures.com/* https://heumaierventures.com/:splat 301!
